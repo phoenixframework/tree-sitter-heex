@@ -549,6 +549,10 @@
           "named": true
         },
         {
+          "type": "raw_text",
+          "named": true
+        },
+        {
           "type": "self_closing_tag",
           "named": true
         },
@@ -621,6 +625,10 @@
   },
   {
     "type": ":stream",
+    "named": false
+  },
+  {
+    "type": ":type",
     "named": false
   },
   {
@@ -725,6 +733,10 @@
   },
   {
     "type": "module",
+    "named": true
+  },
+  {
+    "type": "raw_text",
     "named": true
   },
   {

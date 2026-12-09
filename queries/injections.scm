@@ -28,17 +28,14 @@
   (#set! injection.language "elixir")
   (#set! injection.include-children))
 
-; Syntax highlight for style tags
+; Syntax highlight for style tags. Their contents are raw text, split only by
+; EEx directives and comments.
 ((tag
   (start_tag
-    (tag_name) @tag_name
-    (#eq? @tag_name "style"))
-  (text)
-  (end_tag)) @injection.content
-  (#offset! @injection.content 1 0 0 -9)
-  (#set! injection.language "css")
-  (#set! injection.include-children)
-  (#set! injection.combined))
+    (tag_name) @_tag_name)
+  (raw_text) @injection.content)
+  (#eq? @_tag_name "style")
+  (#set! injection.language "css"))
 
 ; Sytanx highlight for style attributes
 (attribute
@@ -48,17 +45,14 @@
   (#eq? @_attribute_name "style")
   (#set! injection.language "css"))
 
-; Syntax highlight for script tags
+; Syntax highlight for script tags. Their contents are raw text, split only by
+; EEx directives and comments.
 ((tag
   (start_tag
-    (tag_name) @tag_name
-    (#eq? @tag_name "script"))
-  (text)
-  (end_tag)) @injection.content
-  (#offset! @injection.content 1 0 0 -9)
-  (#set! injection.language "javascript")
-  (#set! injection.include-children)
-  (#set! injection.combined))
+    (tag_name) @_tag_name)
+  (raw_text) @injection.content)
+  (#eq? @_tag_name "script")
+  (#set! injection.language "javascript"))
 
 ; Syntax highlight for onEVENT attributes
 (attribute

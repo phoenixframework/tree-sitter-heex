@@ -1,5 +1,32 @@
+// A tag whose contents are raw text: `<name ...>raw text</name>`, or the
+// self-closing `<name ... />`. `startTag` and `selfClosingTag` are rules
+// built by `rawTextStartTag`, aliased so the tree matches other tags.
+function rawTextTag($, rawText, startTag, selfClosingTag) {
+  return choice(
+    seq(
+      alias(startTag, $.start_tag),
+      repeat(choice(alias(rawText, $.raw_text), $.directive, $.comment)),
+      $.end_tag
+    ),
+    alias(selfClosingTag, $.self_closing_tag)
+  );
+}
+
+function rawTextStartTag($, name, close) {
+  return seq(
+    "<",
+    alias(name, $.tag_name),
+    repeat(choice($.attribute, $.expression, $.special_attribute)),
+    close
+  );
+}
+
 module.exports = grammar({
   name: "heex",
+
+  // The contents of `<script>` and `<style>` tags, up to the closing tag or an
+  // EEx directive (see src/scanner.c).
+  externals: ($) => [$._script_raw_text, $._style_raw_text],
 
   rules: {
     fragment: ($) => repeat($._node),
@@ -19,7 +46,34 @@ module.exports = grammar({
     doctype: ($) => seq("<!", "DOCTYPE", "html", ">"),
 
     tag: ($) =>
-      choice(seq($.start_tag, repeat($._node), $.end_tag), $.self_closing_tag),
+      choice(
+        seq($.start_tag, repeat($._node), $.end_tag),
+        $.self_closing_tag,
+        $._script_tag,
+        $._style_tag
+      ),
+
+    // Like the HEEx compiler, `<script>` and `<style>` contents are raw text:
+    // no tags or `{...}` expressions, only EEx directives and comments.
+    _script_tag: ($) =>
+      rawTextTag(
+        $,
+        $._script_raw_text,
+        $._script_start_tag,
+        $._script_self_closing_tag
+      ),
+    _script_start_tag: ($) => rawTextStartTag($, "script", ">"),
+    _script_self_closing_tag: ($) => rawTextStartTag($, "script", "/>"),
+
+    _style_tag: ($) =>
+      rawTextTag(
+        $,
+        $._style_raw_text,
+        $._style_start_tag,
+        $._style_self_closing_tag
+      ),
+    _style_start_tag: ($) => rawTextStartTag($, "style", ">"),
+    _style_self_closing_tag: ($) => rawTextStartTag($, "style", "/>"),
 
     component: ($) =>
       choice(
@@ -114,7 +168,7 @@ module.exports = grammar({
     special_attribute: ($) => seq($.special_attribute_name, "=", $.expression),
 
     special_attribute_name: ($) =>
-      choice(":let", ":for", ":key", ":stream", ":if"),
+      choice(":let", ":for", ":key", ":stream", ":if", ":type"),
 
     attribute: ($) =>
       seq(

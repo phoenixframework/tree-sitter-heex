@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Parse the contents of `<script>` and `<style>` tags as `raw_text`, like the HEEx compiler, so `{` and `<` in JavaScript and CSS are no longer parsed as expressions or tags. This adds an external scanner (`src/scanner.c`)
+- Inject JavaScript and CSS into the `raw_text` of `<script>` and `<style>` tags
+- Support the `:type` HEEx special attribute (colocated hooks, JS and CSS)
+
 ## 0.9.0
 
 - Add new nodes to support HTML entities (e.g. `&amp;`, `&lbrace;`, `&rbrace;`)
