@@ -1,0 +1,178 @@
+================================================================================
+Script contents are raw text
+================================================================================
+
+<script>
+  if (a < b && c > d) { go("x") }
+</script>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Colocated hook script
+================================================================================
+
+<script :type={Phoenix.LiveView.ColocatedHook} name=".Focus">
+  export default { mounted() { this.el.focus() } }
+</script>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name)
+      (special_attribute
+        (special_attribute_name)
+        (expression
+          (expression_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (raw_text)
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Style contents are raw text
+================================================================================
+
+<style>
+  .a { color: red; }
+  a > b { margin: 0 }
+</style>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Directives and comments inside script
+================================================================================
+
+<script>
+  const x = <%= Jason.encode!(@x) %>;
+  <%!-- not sent --%>
+  go(x)
+</script>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (directive
+      (expression_value))
+    (raw_text)
+    (comment)
+    (raw_text)
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Empty script
+================================================================================
+
+<script src={~p"/app.js"}></script>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (expression
+          (expression_value))))
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Self-closing script
+================================================================================
+
+<script src="/app.js" />
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))))
+
+================================================================================
+Tag names starting with script or style are regular tags
+================================================================================
+
+<script-loader>
+  <p>{@x}</p>
+</script-loader>
+<styles>{@y}</styles>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name))
+    (tag
+      (start_tag
+        (tag_name))
+      (expression
+        (expression_value))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (tag
+    (start_tag
+      (tag_name))
+    (expression
+      (expression_value))
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Script inside a tag
+================================================================================
+
+<head>
+  <script>window.x = {a: 1}</script>
+</head>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name))
+    (tag
+      (start_tag
+        (tag_name))
+      (raw_text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))

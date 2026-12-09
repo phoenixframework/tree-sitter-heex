@@ -379,3 +379,22 @@ Self-closing slot special attribute :if
     (end_component
       (component_name
         (function)))))
+
+================================================================================
+Tag special attribute :type
+================================================================================
+
+<style :type={MyAppWeb.ColocatedCSS}></style>
+
+--------------------------------------------------------------------------------
+
+(fragment
+  (tag
+    (start_tag
+      (tag_name)
+      (special_attribute
+        (special_attribute_name)
+        (expression
+          (expression_value))))
+    (end_tag
+      (tag_name))))
